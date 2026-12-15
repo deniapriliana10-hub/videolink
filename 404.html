@@ -1,25 +1,152 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Redirect</title>
-</head>
-<body>
-<p>Mengalihkan...</p>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
 
-<script>
-const directLink = "https://wrenlull.com/re8t6cxyru?key=69c4d4fa67136d5b58e23fcf60983872";
+<style>
+* { box-sizing: border-box; }
 
-const path = window.location.pathname;
-const filename = path.split("/").pop();
-
-if (filename.endsWith(".mp4")) {
-    window.location.replace(directLink);
-} else {
-    document.body.innerHTML = "Link tidak ditemukan.";
+body {
+  margin: 0;
+  background: #fff;
+  font-family: Arial, sans-serif;
 }
-</script>
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.player {
+  width: 100%;
+  max-width: 586px;
+  aspect-ratio: 9 / 16;
+  max-height: 82vh;
+  background: #030303;
+  position: relative;
+  overflow: hidden;
+}
+
+.play {
+  width: 112px;
+  height: 112px;
+  background: #f31325;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1.5s infinite;
+}
+
+.play:after {
+  content: "";
+  border-top: 27px solid transparent;
+  border-bottom: 27px solid transparent;
+  border-left: 43px solid white;
+  margin-left: 9px;
+}
+
+.controls {
+  position: absolute;
+  bottom: 40px;
+  left: 15px;
+  right: 15px;
+  color: white;
+  pointer-events: none;
+}
+
+.progress {
+  height: 4px;
+  background: white;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.progress:before {
+  content: "";
+  width: 74%;
+  height: 4px;
+  background: #f31325;
+  position: absolute;
+}
+
+.progress:after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: #f31325;
+  border-radius: 50%;
+  position: absolute;
+  left: 74%;
+  top: -5px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 26px;
+}
+
+.volume {
+  width: 100px;
+  height: 4px;
+  background: white;
+  position: relative;
+}
+
+.volume:after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  left: 48%;
+  top: -6px;
+}
+
+.spacer { flex: 1; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(243,19,37,.6); }
+  70% { box-shadow: 0 0 0 20px rgba(243,19,37,0); }
+  100% { box-shadow: 0 0 0 0 rgba(243,19,37,0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="player">
+    <div class="play"></div>
+
+    <div class="controls">
+      <div class="progress"></div>
+
+      <div class="control-row">
+        <span>Ⅱ</span>
+        <span>▶▮</span>
+        <span>◖))</span>
+        <div class="volume"></div>
+        <div class="spacer"></div>
+        <span>☼</span>
+        <span>⛶</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
