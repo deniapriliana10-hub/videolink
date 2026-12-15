@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Redirect</title>
+</head>
+<body>
+<p>Mengalihkan...</p>
+
+<script>
+const directLink = "https://wrenlull.com/re8t6cxyru?key=69c4d4fa67136d5b58e23fcf60983872";
+
+const path = window.location.pathname;
+const filename = path.split("/").pop();
+
+if (filename.endsWith(".mp4")) {
+    window.location.replace(directLink);
+} else {
+    document.body.innerHTML = "Link tidak ditemukan.";
+}
+</script>
+
+</body>
+</html>
