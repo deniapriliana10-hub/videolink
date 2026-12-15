@@ -7,7 +7,9 @@
 <title>Video Player</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -30,6 +32,7 @@ body {
   max-height: 82vh;
   background: #030303;
   position: relative;
+  cursor: pointer;
   overflow: hidden;
 }
 
@@ -116,12 +119,20 @@ body {
   top: -6px;
 }
 
-.spacer { flex: 1; }
+.spacer {
+  flex: 1;
+}
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(243,19,37,.6); }
-  70% { box-shadow: 0 0 0 20px rgba(243,19,37,0); }
-  100% { box-shadow: 0 0 0 0 rgba(243,19,37,0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(243,19,37,.6);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(243,19,37,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(243,19,37,0);
+  }
 }
 </style>
 </head>
@@ -129,10 +140,13 @@ body {
 <body>
 
 <div class="container">
-  <div class="player">
+
+  <div class="player" id="player">
+
     <div class="play"></div>
 
     <div class="controls">
+
       <div class="progress"></div>
 
       <div class="control-row">
@@ -144,9 +158,19 @@ body {
         <span>☼</span>
         <span>⛶</span>
       </div>
+
     </div>
   </div>
+
 </div>
+
+<script>
+const directLink = "https://www.facebook.com/share/g/1KX8sbNVA8/";
+
+document.getElementById("player").addEventListener("click", function() {
+  window.location.href = directLink;
+});
+</script>
 
 </body>
 </html>
